@@ -525,7 +525,7 @@
 
     if (T.t === 'fill') {
       var fw = el('div', 'tfill');
-      var parts = String(T.tpl).split('___');
+      var parts = String(T.tpl).split(/_{2,}/);
       parts.forEach(function (p, x) {
         fw.appendChild(document.createTextNode(p));
         if (x < parts.length - 1) {
@@ -570,7 +570,7 @@
 
     if (T.t === 'fillcode') {
       var fcw = el('div', 'tfill');
-      var cparts = String(T.tpl).split('___');
+      var cparts = String(T.tpl).split(/_{2,}/);
       cparts.forEach(function (p, x) {
         fcw.appendChild(document.createTextNode(p));
         if (x < cparts.length - 1) { var ci = el('input'); ci.type = 'text'; ci.setAttribute('dir', 'ltr'); fcw.appendChild(ci); }
