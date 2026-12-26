@@ -361,3 +361,17 @@ html.no-motion .rv{opacity:1;transform:none}
   border:2px solid var(--line);border-radius:999px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .sndbtn.sndfloat:hover{border-color:var(--red)}
 @media (max-width:520px){.sndbtn.sndfloat span{display:none}}
+
+/* ---- mobile overflow guard ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:hidden}
+body{max-width:100%;overflow-x:clip}
+.wrap,.row{max-width:100%}
+p,h1,h2,h3,li,span,code,.tq,.why{overflow-wrap:anywhere}
+.top .row{flex-wrap:wrap;gap:10px;row-gap:8px;padding-block:8px}
+.top .cta{margin-inline-start:auto}
+@media (max-width:400px){
+  .top .row{min-height:0;gap:8px}
+  .brand b{font-size:24px}
+  .top .cta{padding:8px 10px;font-size:11px}
+}
