@@ -375,3 +375,39 @@ p,h1,h2,h3,li,span,code,.tq,.why{overflow-wrap:anywhere}
   .brand b{font-size:24px}
   .top .cta{padding:8px 10px;font-size:11px}
 }
+
+/* ---- قايمة جانبية ---- */
+.sidenav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:236px;z-index:95;background:#0a0a0b;
+  border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding:16px 14px;
+  transform:translateX(105%);transition:transform .28s cubic-bezier(.22,.61,.36,1);overflow-y:auto}
+body.nav-open .sidenav{transform:none}
+.snhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.snbrand{display:flex;align-items:baseline;gap:7px;text-decoration:none;color:var(--paper)}
+.snbrand b{font-family:var(--fd);font-size:24px;line-height:1}
+.snbrand i{font-family:var(--fm);font-style:normal;font-size:8px;letter-spacing:.22em;color:var(--dim)}
+.snclose{background:transparent;border:1px solid var(--line);color:var(--paper);width:30px;height:30px;
+  border-radius:6px;cursor:pointer;font-size:13px;line-height:1}
+.snlist{display:flex;flex-direction:column;gap:4px}
+.snlink{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:8px;text-decoration:none;
+  color:#cfcabf;border:1px solid transparent;font-size:14px}
+.snlink i{font-style:normal;color:var(--red);font-size:13px;width:16px;text-align:center}
+.snlink:hover{border-color:var(--line);color:#fff}
+.snlink.is-here{background:rgba(226,35,26,.12);border-color:rgba(226,35,26,.5);color:#fff}
+.snlink.is-here i{color:var(--red)}
+.snfoot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.snfoot a{display:block;text-align:center;text-decoration:none;background:var(--paper);color:#0a0a0b;
+  font-family:var(--fm);font-size:10px;letter-spacing:.12em;padding:10px;border-radius:8px}
+.navscrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+body.nav-open .navscrim{opacity:1;pointer-events:auto}
+.navtoggle{display:inline-flex;align-items:center;gap:6px;background:transparent;border:2px solid var(--line);
+  color:var(--paper);font-family:var(--fm);font-size:11px;padding:7px 10px;border-radius:8px;cursor:pointer;flex-shrink:0}
+.navtoggle span{font-size:9px;letter-spacing:.1em}
+.navtoggle:hover{border-color:var(--red);color:var(--red)}
+@media (min-width:1000px){
+  body{padding-inline-start:236px}
+  .sidenav{transform:none}
+  .snclose,.navscrim{display:none}
+  .navtoggle{display:none}
+  .sndbtn.sndfloat{inset-inline-start:calc(236px + 16px)}
+}
+@media (max-width:999px){.navtoggle span{display:none}}
