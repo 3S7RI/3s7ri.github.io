@@ -403,6 +403,17 @@
 
   /* ---------- assistant ---------- */
   function ask(q) {
+    var base = CFG.assistant.replace(/\/$/, '');
+    return fetch(base + '?q=' + encodeURIComponent(q), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok && j.answer) return j.answer;
+        throw new Error((j && j.error) || 'no_answer');
+      })
+      .catch(function () { return askJsonp(q); });
+  }
+
+  function askJsonp(q) {
     return new Promise(function (resolve, reject) {
       var url = CFG.assistant.replace(/\/$/, '');
       var cb = 'ashre_cb_' + Math.random().toString(36).slice(2);
