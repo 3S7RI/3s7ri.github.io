@@ -1,0 +1,90 @@
+{
+  "title": "مراجعة: الدوال",
+  "goal": "تراجع الدالة والمعاملات وقيمة الرجوع بـ return.",
+  "terms": [
+    [
+      "Function",
+      "فَنكشن — دالة",
+      "مجموعة أوامر ليها اسم بتنفّذ لما تنادي عليها"
+    ],
+    [
+      "Parameter",
+      "بارامِتِر — معامل",
+      "قيمة بتدخل الدالة عشان تشتغل بيها"
+    ],
+    [
+      "Return",
+      "ريتَرن — رجّع",
+      "بترجّع النتيجة من الدالة للمكان اللي ناداها"
+    ]
+  ],
+  "teach": [
+    "<p>الدالة بتتعمل بـ<code>function</code>، وبتاخد قيم اسمها <b>معاملات</b> (<code>Parameter</code>).</p>",
+    "<p>عشان الدالة ترجّع نتيجة تستخدمها بره، بتكتب <code>return</code> وتنطق <b>ريتَرن</b>. من غير <code>return</code>، الدالة بترجّع <code>undefined</code> يعني «مفيش قيمة».</p>",
+    "<p>مثال: <code>function add(a, b) { return a + b; }</code> وبعدين <code>add(2, 3)</code> بترجّع 5.</p>"
+  ],
+  "demo": {
+    "label": "دالة بترجّع ودالة لأ",
+    "lines": [
+      "function add(a, b) { return a + b; } ← add(2, 3) = 5",
+      "function add(a, b) { a + b; } ← add(2, 3) = undefined",
+      "من غير return مفيش نتيجة تطلع"
+    ],
+    "out": "return هي اللي بتطلّع النتيجة"
+  },
+  "tasks": [
+    {
+      "t": "mcq",
+      "q": "الدالة بترجّع قيمة بأنهي كلمة؟",
+      "opts": [
+        "return",
+        "print",
+        "send",
+        "give"
+      ],
+      "a": 0,
+      "hint": "ريتَرن.",
+      "why": "return هي اللي بترجّع."
+    },
+    {
+      "t": "tf",
+      "q": "الدالة من غير return بترجّع undefined.",
+      "a": true,
+      "hint": "مفيش قيمة مطلعة.",
+      "why": "undefined يعني مفيش قيمة."
+    },
+    {
+      "t": "fill",
+      "q": "كمّل: عشان الدالة ترجّع النتيجة نكتب ___.",
+      "tpl": "عشان الدالة ترجّع النتيجة نكتب ___.",
+      "answers": [
+        "return"
+      ],
+      "hint": "ستة حروف إنجليزي.",
+      "why": "return بترجّع القيمة."
+    },
+    {
+      "t": "predict",
+      "q": "الكود ده هيطبع إيه؟",
+      "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+      "hint": "2 + 3.",
+      "why": "الدالة بترجّع 5."
+    },
+    {
+      "t": "fix",
+      "q": "الكود ده بيطبع undefined. صلّحه يطبع 5.",
+      "starter": "function add(a, b) {\n  let r = a + b;\n}\nconsole.log(add(2, 3));",
+      "hint": "ناقص return.",
+      "why": "return r بترجّع 5.",
+      "expect": "5"
+    },
+    {
+      "t": "write",
+      "q": "اكتب دالة اسمها double بترجّع الرقم مضروب في 2، واطبع double(4).",
+      "starter": "// اكتب هنا\n",
+      "hint": "الدالة بتاخد رقم وبترجّع n * 2.",
+      "why": "4 × 2 = 8.",
+      "expect": "8"
+    }
+  ]
+}
