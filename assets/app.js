@@ -43,6 +43,10 @@
     t.innerHTML = html.trim();
     return t.content.firstElementChild;
   }
+  function ltrNums(html) {
+    return String(html).replace(/(\+?[0-9]{7,15})/g, function (m) { return '<span class="ltrnum">' + m + '</span>'; });
+  }
+
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -448,7 +452,7 @@
       add('…', 'bot');
       var last = body.lastElementChild;
       ask(q).then(function (a) {
-        last.innerHTML = a ? esc(a).replace(/\n/g, '<br>') : fallbackHtml;
+        last.innerHTML = a ? ltrNums(esc(a)).replace(/\n/g, '<br>') : fallbackHtml;
         body.scrollTop = body.scrollHeight;
       }).catch(function () {
         last.innerHTML = fallbackHtml;
