@@ -19,8 +19,14 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function norm(s) {
-    return String(s == null ? '' : s).replace(/\r/g, '').split('\n')
-      .map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); }).join('\n').trim();
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
   }
   function ar(n) { return String(n); }
 
