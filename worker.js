@@ -53,6 +53,11 @@ async function yt(path, params, key) {
 
 async function channelData(env) {
   const key = env.YT_KEY;
+  if (!key) {
+    const e = new Error('yt_key_missing');
+    e.code = 'yt_key_missing';
+    throw e;
+  }
   const chId = env.CHANNEL_ID || 'UCV10hXUxH96Uv7Zb8Mmp2MA';
 
   const ch = await yt('channels', { part: 'statistics,snippet,contentDetails', id: chId }, key);
@@ -176,6 +181,9 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/yt' && request.method === 'GET') {
+        if (!env.YT_KEY) {
+          return json({ error: 'yt_key_missing', fallback: true, message: 'مفتاح يوتيوب لسه مش متظبط. الموقع بيستخدم النسخة المحفوظة.' }, origin, 503);
+        }
         const cache = await caches.open('yt');
         const cached = await cache.match(request);
         if (cached) return cached;
