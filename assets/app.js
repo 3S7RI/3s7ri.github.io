@@ -13,8 +13,6 @@
   var CONTACT = {
     telegram: 'https://t.me/MO_ASHRE',
     telegram2: 'https://t.me/MO_ASHRE2',
-    whatsapp: 'https://wa.me/201122161407',
-    whatsappText: '+20 112 216 1407',
     youtube: 'https://www.youtube.com/@MO_ASHRE'
   };
 
@@ -328,7 +326,7 @@
         line(esc(t.title) + ' — ' + viewsLabel(t.views || 0), 'ok');
       },
       contact: function () {
-        line('تليجرام: ' + CONTACT.telegram + '<br>قناة الأرقام: ' + CONTACT.telegram2 + '<br>واتساب: ' + CONTACT.whatsappText, 'ok');
+        line('تليجرام: ' + CONTACT.telegram + '<br>قناة الأرقام: ' + CONTACT.telegram2, 'ok');
       },
       theme: function (arg) {
         setMode(arg === 'terminal' ? 'terminal' : 'manga');
@@ -438,9 +436,9 @@
       if (!q) return;
       add(esc(q), 'me');
       input.value = '';
-      var fallbackHtml = 'مش قادر أرد دلوقتي. تواصل مع عشري مباشرة: ' +
-        '<a href="' + CONTACT.whatsapp + '" target="_blank" rel="noopener">واتساب ' + CONTACT.whatsappText + '</a> أو ' +
-        '<a href="' + CONTACT.telegram + '" target="_blank" rel="noopener">تليجرام</a>.';
+      var fallbackHtml = 'مش قادر أرد دلوقتي. تواصل مع عشري من لينكات القناة: ' +
+        '<a href="' + CONTACT.telegram + '" target="_blank" rel="noopener">تليجرام</a> أو ' +
+        '<a href="' + CONTACT.telegram2 + '" target="_blank" rel="noopener">قناة الأرقام والهدايا</a>.';
       if (!CFG.assistant) {
         add(fallbackHtml, 'bot');
         return;
