@@ -355,3 +355,9 @@ html.no-motion .rv{opacity:1;transform:none}
 .typing i:nth-child(3){animation-delay:.3s}
 @keyframes tdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}}
+
+/* floating sound button (out of the header) */
+.sndbtn.sndfloat{position:fixed;bottom:96px;inset-inline-start:16px;z-index:70;background:#0e0e10;
+  border:2px solid var(--line);border-radius:999px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sndbtn.sndfloat:hover{border-color:var(--red)}
+@media (max-width:520px){.sndbtn.sndfloat span{display:none}}
