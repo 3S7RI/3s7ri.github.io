@@ -1,0 +1,113 @@
+{
+  "title": "ملف الـ manifest",
+  "goal": "تعمل ملف manifest.json فيه بيانات تطبيقك.",
+  "terms": [
+    [
+      "manifest",
+      "مانيفست",
+      "ملف JSON فيه اسم التطبيق وأيقونته وطريقة فتحه"
+    ],
+    [
+      "standalone",
+      "ستاندالون",
+      "يفتح في نافذة لوحده من غير شريط المتصفح"
+    ]
+  ],
+  "teach": [
+    "<p>الملف اللي بيقول للمتصفح «ده تطبيق» اسمه <code>manifest.json</code>. جواه بيانات بسيطة: <code>name</code> و<code>short_name</code> و<code>start_url</code> و<code>display</code> و<code>icons</code>.</p>",
+    "<p>أهم خانة هي <code>display</code>: لو قيمتها <code>standalone</code>، التطبيق بيفتح في نافذة لوحده من غير شريط المتصفح — وده اللي بيدّي إحساس التطبيق.</p>",
+    "<p>وتربطه في الـ <code>head</code> بـ <code>link rel=«manifest» href=«manifest.json»</code>. من غير الربط ده، المتصفح مش هيعرف إن الملف موجود.</p>"
+  ],
+  "demo": {
+    "label": "المحتوى الأساسي",
+    "lines": [
+      "name: دروس عشري",
+      "short_name: عشري",
+      "start_url: /",
+      "display: standalone",
+      "icons: 192 و512"
+    ],
+    "out": "manifest = بيانات التطبيق اللي المتصفح بيقراها"
+  },
+  "tasks": [
+    {
+      "t": "mcq",
+      "q": "إيه اسم الملف اللي بيقول للمتصفح إن ده تطبيق؟",
+      "opts": [
+        "manifest.json",
+        "app.html",
+        "style.css",
+        "index.js"
+      ],
+      "a": 0,
+      "hint": "من عنوان الدرس.",
+      "why": "المانيفست هو ملف بيانات التطبيق."
+    },
+    {
+      "t": "tf",
+      "q": "display: standalone بيخلي التطبيق يفتح في نافذة لوحده.",
+      "a": true,
+      "hint": "من غير شريط المتصفح.",
+      "why": "standalone بيدي إحساس التطبيق المستقل."
+    },
+    {
+      "t": "order",
+      "q": "رتّب: إزاي تضيف manifest لتطبيقك.",
+      "lines": [
+        "تعمل ملف manifest.json",
+        "تحط فيه الاسم والأيقونة وdisplay",
+        "تربطه في الـ head",
+        "تفتح الصفحة وتشوف التثبيت"
+      ],
+      "hint": "الربط قبل التجربة.",
+      "why": "من غير الربط الملف مش هيُقرا."
+    },
+    {
+      "t": "fill",
+      "q": "كمّل: القيمة اللي بتخلي التطبيق يفتح في نافذة لوحده هي ______.",
+      "tpl": "القيمة اللي بتخلي التطبيق يفتح في نافذة لوحده هي ___.",
+      "answers": [
+        "standalone|ستاندالون"
+      ],
+      "hint": "من المصطلحات فوق.",
+      "why": "standalone هي القيمة المطلوبة.",
+      "wrong": "القيمة هي standalone."
+    },
+    {
+      "t": "classify",
+      "q": "صنّف: الخانة دي تتحط في manifest ولا في CSS؟",
+      "cats": [
+        "في manifest",
+        "في CSS"
+      ],
+      "items": [
+        {
+          "t": "اسم التطبيق",
+          "c": 0
+        },
+        {
+          "t": "لون الخلفية",
+          "c": 1
+        },
+        {
+          "t": "الأيقونة",
+          "c": 0
+        },
+        {
+          "t": "حجم الخط",
+          "c": 1
+        }
+      ],
+      "hint": "بيانات التطبيق في manifest، والشكل في CSS.",
+      "why": "المانيفست بيانات، والـCSS شكل."
+    },
+    {
+      "t": "write",
+      "q": "عندك <b>let m = { display: \"standalone\" };</b> — اكتب سطر يطبع قيمة display.",
+      "starter": "let m = { display: \"standalone\" };\n",
+      "expect": "standalone",
+      "hint": "console.log(m.display)",
+      "why": "النقطة بتجيب قيمة المفتاح."
+    }
+  ]
+}
