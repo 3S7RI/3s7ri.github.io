@@ -334,3 +334,15 @@ body.mode-terminal .brand b{font-family:var(--fm)}
 }
 
 .ltrnum{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* ---- motion layer ---- */
+.sndbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:transparent;color:var(--paper);
+  font-family:var(--fm);font-size:9px;letter-spacing:.1em;padding:8px 10px;cursor:pointer}
+.sndbtn:hover{border-color:var(--red);color:var(--red)}
+.sndbtn i{font-style:normal;font-size:12px}
+.sndbtn.snd-on{border-color:var(--red);color:var(--red)}
+html.motion .rv{opacity:0;transform:translate3d(0,16px,0);will-change:opacity,transform;
+  transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}
+html.motion .rv.in{opacity:1;transform:none;will-change:auto}
+html.no-motion .rv{opacity:1;transform:none}
+@media (max-width:520px){.sndbtn span{display:none}.sndbtn{padding:8px}}
