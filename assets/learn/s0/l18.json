@@ -1,0 +1,25 @@
+{
+  "title": "الدالة (function)",
+  "goal": "تحط شغل في مكان وتستخدمه كتير.",
+  "terms": [
+    ["function", "فانكشن — دالة", "شغل جاهز بتستخدمه بالاسم"],
+    ["return", "ريتيرن — رجّع", "بيرجّع النتيجة بره الدالة"]
+  ],
+  "teach": [
+    "<p>الدالة (<code>function</code> — تنطق <b>فانكشن</b>) شغل معيّن بتحطه في مكان، وتناديه بالاسم وقت ما تحتاجه.</p>",
+    "<p>بتاخد مدخلات بين القوسين، وبترجّع نتيجة بكلمة <code>return</code> — تنطق <b>ريتيرن</b>.</p>",
+    "<p>من غير <code>return</code>، الدالة بتشتغل وترمي النتيجة، وانت مش هتشوفها.</p>"
+  ],
+  "demo": {
+    "label": "دالة بتجمع",
+    "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+    "out": "5"
+  },
+  "tasks": [
+    { "t": "predict", "q": "هيطبع إيه؟", "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(4, 6));", "hint": "الدالة بتجمع اللي بتديهولها." },
+    { "t": "fix", "q": "الدالة بتطبع <b>undefined</b>. صلّحها بحيث تطبع <b>5</b>.", "starter": "function add(a, b) {\n  a + b;\n}\nconsole.log(add(2, 3));", "expect": "5", "hint": "ناقص return." },
+    { "t": "fillcode", "q": "كمّل بحيث يطبع <b>16</b>.", "tpl": "function square(n) {\n  return n * ___;\n}\nconsole.log(square(4));", "expect": "16", "hint": "مربع الرقم = الرقم × نفسه." },
+    { "t": "write", "q": "اكتب دالة <b>double</b> بترجّع الرقم × 2، واطبع <b>double(6)</b>.", "starter": "// function double(n) { ... }\n\n", "expect": "12", "hint": "return n * 2;" },
+    { "t": "mcq", "q": "الدالة من غير return بتعمل إيه؟", "opts": ["بترجّع صفر", "بتشتغل وترمي النتيجة", "بتطبع لوحدها", "بتقفل البرنامج"], "a": 1, "hint": "الشغل بيحصل بس مفيش نتيجة.", "why": "return هو اللي بيرجّع." }
+  ]
+}
