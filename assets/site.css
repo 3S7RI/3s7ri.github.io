@@ -332,3 +332,5 @@ body.mode-terminal .brand b{font-family:var(--fm)}
   .tiers{grid-template-columns:repeat(3,1fr)}
   .termwrap,.tl{padding:92px 0}
 }
+
+.ltrnum{direction:ltr;unicode-bidi:isolate;display:inline-block}
