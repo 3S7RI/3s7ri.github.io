@@ -198,3 +198,88 @@
 .loading{display:flex;align-items:center;gap:10px;padding:24px 0;color:var(--dim);font-size:12.5px}
 .loading i{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;display:block;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== شاشات التدريب (نسخة ٢) ===== */
+.lhero{padding:14px 0 10px}
+.lhero h1{font-size:clamp(26px,7.2vw,46px);line-height:1.35;margin:2px 0 0;padding-bottom:2px;text-shadow:3px 3px 0 var(--red)}
+.lhero .lead{display:none}
+.pcard{margin:9px 0 0;padding:9px 10px;box-shadow:4px 4px 0 rgba(226,35,26,.85)}
+.pcard .top b{font-size:12.5px}
+.pcard .top i{font-size:10px}
+.pbar{margin-top:7px;height:5px}
+.pcard .foot{margin-top:7px}
+.pcard .foot span{font-size:10.5px}
+.pcard .foot a{padding:5px 9px;font-size:11px}
+
+.stagewrap{padding:12px 0 6px}
+.stagehead{position:sticky;top:58px;z-index:22;background:var(--ink);padding:7px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
+.stagehead .mono2{font-size:10px;color:var(--dim)}
+.stepnum{font-family:var(--fb);font-size:10.5px;color:#0a0a0b;background:var(--paper);padding:2px 7px;white-space:nowrap}
+.tdots{margin-inline-start:auto}
+.soundbtn{padding:4px 7px;font-size:9.5px}
+
+#lessonHost{margin-top:10px}
+#lessonHost .screen{height:100%}
+.screen{display:flex;flex-direction:column;height:calc(100dvh - 250px);min-height:360px;max-height:620px;
+  border:2px solid var(--paper);background:#08080a;overflow:hidden;position:relative}
+.screen.in{animation:scr .26s cubic-bezier(.22,.7,.3,1) both}
+@keyframes scr{from{opacity:.25;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.sbody{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.sbody .teach{border:0;border-bottom:1px solid var(--line);background:transparent}
+.stitle{padding:10px 11px;border-bottom:1px solid var(--line);font-family:var(--fk);font-size:14px;color:#fff;display:flex;gap:8px;align-items:center}
+.stitle b{font-weight:600}
+.stitle span{font-family:var(--fb);font-size:9.5px;color:var(--red);border:1px solid rgba(226,35,26,.5);padding:1px 5px;white-space:nowrap}
+.screen .demo{margin:0;border:0;border-bottom:1px solid var(--line)}
+.screen .tcode{border-bottom:1px solid var(--line)}
+.sacts{display:flex;flex-wrap:wrap;gap:7px;padding:9px 10px;border-top:1px solid var(--line);background:#0c0c0e;flex:0 0 auto}
+.sacts button{font-family:var(--fk);font-size:12.5px;padding:9px 12px;border:2px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
+.sacts button.p{background:var(--paper);color:#0a0a0b}
+.sacts button:hover{border-color:var(--red);color:var(--red)}
+.sacts button.p:hover{background:var(--red);border-color:var(--red);color:#fff}
+.sacts button.go{background:var(--red);border-color:var(--red);color:#fff;margin-inline-start:auto}
+.sacts button.back{opacity:.75;font-size:11.5px;padding:8px 10px}
+.screen .thint,.screen .tfb{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;flex:0 0 auto;max-height:96px;overflow-y:auto}
+.screen .tfb{border-top:1px solid var(--line)}
+.donecard{padding:16px 14px;position:relative;min-height:150px}
+.donecard h3{font-family:var(--fk);font-size:17px;margin:0 0 8px;max-width:72%}
+.donecard p{font-size:12.5px;line-height:1.85;color:#c8c3b8;margin:0;max-width:72%}
+.stampbig.sm{width:66px;height:66px;top:12px}
+.stampbig.sm b{font-size:20px}
+
+.railbox{margin-top:14px;border:1px solid var(--line);background:#0c0c0e}
+.railbox summary{cursor:pointer;padding:11px 12px;font-family:var(--fk);font-size:13px;display:flex;gap:8px;align-items:center;list-style:none}
+.railbox summary::-webkit-details-marker{display:none}
+.railbox summary::before{content:"▾";color:var(--red);font-size:11px}
+.railbox summary span{font-family:var(--fb);font-size:10px;color:var(--dim);margin-inline-start:auto}
+.railbox[open] summary{border-bottom:1px solid var(--line)}
+.railbox .rail{padding:10px 10px 12px}
+.termwrap{padding:24px 0 40px;margin-top:18px}
+
+@media (min-width:860px){
+  .lhero{padding:26px 0 16px}
+  .lhero h1{font-size:clamp(40px,5vw,64px)}
+  .lhero .lead{display:block;font-size:14px;margin:8px 0 0}
+  .stagewrap{padding:18px 0 10px}
+  .stagehead{position:static;padding:0 0 9px}
+  .screen{height:640px;max-height:640px}
+  .sbody .teach{padding:16px}
+  .sacts{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.screen.in{animation:none}}
+
+/* ---------- وضع التدريب ---------- */
+body.training .lhero{display:none}
+body.training .railbox{display:none}
+body.training .stagewrap{padding-top:8px}
+body.training .stagehead{top:56px}
+body.training .screen{height:calc(100dvh - 128px);max-height:none;min-height:320px}
+.doneflag{font-family:var(--fb);font-size:11.5px;color:#7ddc8a;border:1px solid rgba(47,125,58,.6);padding:8px 10px;display:inline-flex;align-items:center}
+@media (min-width:860px){
+  body.training .screen{height:660px;max-height:none}
+}
+
+/* المساعد العائم مش محتاجينه في مسار التدريب — بيغطي زر التنقّل */
+.fab,#chat{display:none !important}
+body.training .stagehead .mono2{display:none}
+body.training .stagehead{padding:6px 0}
+body.training .stepnum{font-size:11px;padding:3px 9px}
