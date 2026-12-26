@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسار تدريب البرمجة | عشري</title>
-<meta name="description" content="مسار تدريب على البرمجة بالعربي المصري: درس واحد في المرة، تدريبات متغيرة بتتصحح لوحدها، وتيرمنال تجرب فيه بنفسك.">
+<title>اتعلم برمجة من الصفر | عشري</title>
+<meta name="description" content="مسار تعلم برمجة بالعربي المصري: من أول سطر كود لأول صفحة ويب، بخطوات وتمارين بتتصحح لوحدها.">
 <meta name="theme-color" content="#0a0a0b">
-<meta property="og:title" content="مسار تدريب البرمجة | عشري">
-<meta property="og:description" content="درس واحد في المرة، تدريبات بتتصحح لوحدها، وتيرمنال تجرب فيه.">
+<meta property="og:title" content="اتعلم برمجة من الصفر | عشري">
+<meta property="og:description" content="مسار تعلم برمجة بالعربي المصري: من أول سطر كود لأول صفحة ويب، بخطوات وتمارين بتتصحح لوحدها.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='40' fill='%23f2efe6' text-anchor='middle'%3E%D8%B9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,61 +30,204 @@
       <a href="programming.html">اتعلم برمجة</a>
     </nav>
     <a class="cta" href="https://www.youtube.com/@MO_ASHRE?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+    <button class="sndbtn" type="button" data-snd aria-pressed="false" title="أصوات الموقع"><i data-snd-ico>🔇</i><span data-snd-lab>صوت مكتوم</span></button>
     <button class="modebtn" data-mode-toggle type="button"><i>◐</i><span data-mode-label>TERMINAL</span></button>
   </div>
 </header>
 
 <section class="lhero">
   <div class="speed"></div><div class="dots"></div>
-  <div class="wrap">
-    <div class="kicker"><s></s> مسار تدريب · مش فيديوهات</div>
-    <h1>اتعلم برمجة</h1>
-    <p class="lead">درس واحد في المرة. كل فكرة بتتدرب عليها ٦ مرات بطرق مختلفة، ومش بتفتح الدرس اللي بعده غير لما تخلص تدريبات اللي قبله.</p>
+  <div class="wrap row">
+    <div>
+      <div class="kicker"><s></s> مسار التعلم · خطوة بخطوة</div>
+      <h1>اتعلم برمجة</h1>
+      <p>من أول سطر كود لحد ما تعمل موقع وتطبيق بنفسك. مش محاضرات ومش كلام كبير: كل درس فيه كود بتكتبه بإيدك، وتمرين بيتصحح لوحده قبل ما تعدّي.</p>
+      <div class="tags"><span>عربي مصري</span><span>تمارين شغالة</span><span>من الصفر</span><span>مجاني</span></div>
+    </div>
     <div class="pcard">
-      <div class="top"><b data-now>الدرس 1 — المتغير</b><i data-prog-num>0 من 8</i></div>
+      <div class="top"><b>خطوتك دلوقتي</b><i data-prog-num>0 من 10</i></div>
       <div class="pbar"><i data-prog-bar></i></div>
       <div class="foot">
-        <span data-prog-note>ابدأ من الدرس الأول</span>
-        <a href="#stage" data-prog-link>روح للتدريب</a>
+        <span data-prog-note>لسه ما بدأتش</span>
+        <a href="#start" data-prog-link>ابدأ من هنا</a>
       </div>
     </div>
   </div>
 </section>
 
-<main id="stage" class="stagewrap">
-  <div class="wrap">
-    <div class="stagehead">
-      <div class="mono2" data-stage-label>المسار الأول · أساسيات الكود</div>
-      <div class="tdots" data-tdots></div>
-    </div>
-    <div id="lessonHost"></div>
-    <div class="railbox">
-      <div class="railhead"><b>الدروس</b><span data-rail-note>الدرس الحالي بس مفتوح</span></div>
-      <div class="rail" data-rail></div>
-    </div>
-  </div>
-</main>
-
-<section class="termwrap" id="terminal">
+<section class="path" id="start">
   <div class="wrap">
     <div class="sechead">
-      <h2>التيرمنال</h2>
-      <span class="small-ar">جرّب بنفسك · اكتب help</span>
+      <h2>الخريطة</h2>
+      <span class="small-ar">7 مراحل</span>
     </div>
-    <div class="term">
-      <div class="thead"><i></i><i></i><i></i><span>ashre — learn shell</span></div>
-      <div class="out" data-term-out></div>
-      <form class="in" data-term-form>
-        <b>trainee@ashre:~$</b>
-        <input type="text" autocomplete="off" spellcheck="false" aria-label="اكتب أمر" placeholder="help">
-      </form>
-      <div class="hints" data-term-hints>
-        <button data-cmd="help" type="button">help</button>
-        <button data-cmd="شغل" type="button">شغل</button>
-        <button data-cmd="سجل" type="button">سجل</button>
-        <button data-cmd="تقدم" type="button">تقدم</button>
-        <button data-cmd="دروس" type="button">دروس</button>
-        <button data-cmd="مسح" type="button">مسح</button>
+    <div class="stages">
+      <div class="stage on">
+        <div class="n">0</div>
+        <div><h3>أساسيات الكود</h3><p>المتغير، الشرط، اللوب، الدالة — الحاجات اللي كل لغة فيها.</p><span class="tag">مفتوح · ٤ دروس</span></div>
+      </div>
+      <div class="stage on">
+        <div class="n">1</div>
+        <div><h3>أول صفحة ويب</h3><p>HTML و CSS: تبني صفحة من الأول وتشوفها بتتغير قدامك.</p><span class="tag">مفتوح · ٤ دروس</span></div>
+      </div>
+      <div class="stage lock">
+        <div class="n">2</div>
+        <div><h3>الشكل والحركة</h3><p>تنسيق كامل، ألوان، مسافات، وأنيميشن بيحصل في المتصفح.</p><span class="tag">قريب</span></div>
+      </div>
+      <div class="stage lock">
+        <div class="n">3</div>
+        <div><h3>جافاسكريبت في الصفحة</h3><p>تخلّي الصفحة تتفاعل: زرار، فورم، وبيانات بتتحرك.</p><span class="tag">قريب</span></div>
+      </div>
+      <div class="stage lock">
+        <div class="n">4</div>
+        <div><h3>موقع كامل على النت</h3><p>تجمع كل حاجة، وتنشر الموقع على لينك حقيقي.</p><span class="tag">قريب</span></div>
+      </div>
+      <div class="stage lock">
+        <div class="n">5</div>
+        <div><h3>أول تطبيق</h3><p>تحوّل اللي عملته لتطبيق شغال على الموبايل والكمبيوتر.</p><span class="tag">قريب</span></div>
+      </div>
+      <div class="stage lock">
+        <div class="n">6</div>
+        <div><h3>الاحتراف</h3><p>مشاريع حقيقية، شغل بفلوس، وإزاي تكمل لوحدك بعد كده.</p><span class="tag">قريب</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="track-1">
+  <div class="wrap">
+    <div class="head">
+      <div class="k">المسار 0 · جافاسكريبت</div>
+      <h2>أساسيات الكود</h2>
+      <p>أربع حاجات بس، ولو فهمتهم تبقى قادر تقرا أي كود في الدنيا. اكتب في المربع، دوس «شغّل»، وشوف اللي بيطلع. لما تحل التمرين صح، الدرس بيتعلّم لوحده.</p>
+    </div>
+
+    <article class="lesson" data-lesson="t1l1">
+      <div class="lh"><div class="no">١</div><div><h3>المتغير — علبة بتدّي القيمة اسم</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>المتغير علبة بتحط فيها قيمة، وتكتب على العلبة اسم، وبعد كده تنادي القيمة بالاسم بدل ما تكررها كل شوية.</p>
+        <p>في جافاسكريبت بتكتب <code>let</code> بعدها اسم المتغير، بعدها علامة يساوي، بعدها القيمة:</p>
+        <div class="ex">let name = "عشري";</div>
+        <p>القيمة اللي بين علامتين تنصيص اسمها نص (كلام)، واللي من غيرهم رقم. عايز تشوفها على الشاشة؟ <code>console.log</code> هي اللي بتطبع.</p>
+        <div class="tip">اسم المتغير يبدأ بحرف، ومفيهوش مسافة. خليه بالإنجليزي دايماً — ده العرف في كل الشركات.</div>
+      </div>
+      <div class="lab" data-lab="t1l1"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t1l2">
+      <div class="lh"><div class="no">٢</div><div><h3>الشرط — لو كذا يحصل كذا</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>الشرط بيسأل سؤال جوابه آه أو لأ. لو الجواب آه، نفّذ اللي جوه القوس؛ لو لأ، نفّذ اللي في <code>else</code>.</p>
+        <div class="ex">if (age &gt;= 18) {
+  console.log("كبير");
+} else {
+  console.log("صغير");
+}</div>
+        <p>علامات المقارنة: <code>&gt;</code> أكبر، <code>&lt;</code> أصغر، <code>&gt;=</code> أكبر أو يساوي، <code>===</code> يساوي بالظبط.</p>
+        <div class="tip">أكتر غلطة بيعملها المبتدئين: علامة يساوي واحدة بتحطّ قيمة، وتلاتة بتقارن. في الشرط استخدم التلاتة دايماً.</div>
+      </div>
+      <div class="lab" data-lab="t1l2"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t1l3">
+      <div class="lh"><div class="no">٣</div><div><h3>اللوب — كرّر من غير ما تتعب</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>لو عايز تطبع نفس السطر ١٠٠ مرة، مش هتكتبه ١٠٠ مرة. اللوب بيكرر الشغل بدالك.</p>
+        <div class="ex">for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</div>
+        <p>اقراها كده: ابدأ من واحد، وطالما العداد أصغر من أو يساوي خمسة، اطبع العداد وزوّده واحد بـ<code>i++</code>.</p>
+        <div class="tip">لو اللوب مش بيوقف، يبقى الشرط اللي بيكرره دايماً صح — راجع الجزء اللي بيزوّد العداد.</div>
+      </div>
+      <div class="lab" data-lab="t1l3"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t1l4">
+      <div class="lh"><div class="no">٤</div><div><h3>الدالة — حاجة تستخدمها تاني وتاني</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>الدالة شغل معيّن بتحطه في مكان، وتديله مدخلات، وهو بيرجّع لك نتيجة. تكتبها مرة وتستخدمها ألف مرة.</p>
+        <div class="ex">function add(a, b) {
+  return a + b;
+}</div>
+        <p><code>return</code> معناها «رجّع النتيجة دي» — من غيرها الدالة بتشتغل وترمي النتيجة.</p>
+        <div class="tip">كل حاجة في البرمجة تقريباً دالة: <code>console.log</code> نفسها دالة.</div>
+      </div>
+      <div class="lab" data-lab="t1l4"></div>
+    </article>
+
+    <div class="quiz" data-quiz="q1"></div>
+  </div>
+</section>
+
+<section class="track" id="track-2">
+  <div class="wrap">
+    <div class="head">
+      <div class="k">المسار 1 · HTML و CSS</div>
+      <h2>أول صفحة ويب</h2>
+      <p>هنا بتكتب صفحة حقيقية وتشوفها بتتبني قدامك في نفس اللحظة. الوسم (tag) هو أساس كل صفحة على النت: بتفتحه وتقفل، واللي بينهم هو المحتوى اللي الناس بتشوفه.</p>
+    </div>
+
+    <article class="lesson" data-lesson="t2l1">
+      <div class="lh"><div class="no">١</div><div><h3>عنوان وفقرة — أول وسمين في حياتك</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>في وسم اسمه <code>&lt;h1&gt;</code> بيعمل عنوان كبير، وواحد اسمه <code>&lt;p&gt;</code> بيعمل فقرة. كل وسم ليه فتح وقفل، والقفل فيه شرطة قبل الاسم.</p>
+        <div class="ex">&lt;h1&gt;محمد&lt;/h1&gt;
+&lt;p&gt;بتعلم برمجة&lt;/p&gt;</div>
+        <p>المعاينة اللي تحت المربع دي صفحة ويب حقيقية — مش صورة.</p>
+        <div class="tip">في كل مرة تنسى تقفل وسم، الصفحة بتتلخبط. القاعدة: افتح، احط المحتوى، اقفل.</div>
+      </div>
+      <div class="lab" data-lab="t2l1"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t2l2">
+      <div class="lh"><div class="no">٢</div><div><h3>صورة ولينك</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>الصورة بتتكتب كده، ومن غير قفل، لأنها مش شايلة محتوى جواها:</p>
+        <div class="ex">&lt;img src="رابط-الصورة" alt="وصف الصورة"&gt;</div>
+        <p><code>alt</code> مش زينة: بيظهر لو الصورة مش راضية تحمل، وبيقراه اللي بيستخدم قارئ شاشة.</p>
+        <p>واللينك كده — اللي بين الفتح والقفل هو النص اللي بيتدوس عليه:</p>
+        <div class="ex">&lt;a href="https://youtube.com"&gt;يوتيوب&lt;/a&gt;</div>
+        <div class="tip">الرابط لازم يبدأ بـ<code>https://</code> وإلا المتصفح بيدوّر على حاجة جوه الصفحة نفسها.</div>
+      </div>
+      <div class="lab" data-lab="t2l2"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t2l3">
+      <div class="lh"><div class="no">٣</div><div><h3>CSS — الشكل والألوان</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>HTML بيقول إيه المحتوى، وCSS بتقول شكله إيه. بتختار الحاجة، وبعدين تحدد الشكل بين قوسين:</p>
+        <div class="ex">h1 {
+  color: red;
+  font-size: 40px;
+}</div>
+        <p><code>color</code> ده لون الكلام، و<code>font-size</code> حجمه. كل سطر جوه CSS بينتهي بفاصلة منقوطة.</p>
+        <div class="tip">ألوان جاهزة بأسمائها: red، black، white، gold. وأي لون في الدنيا ليه كود زي <code>#e2231a</code>.</div>
+      </div>
+      <div class="lab" data-lab="t2l3"></div>
+    </article>
+
+    <article class="lesson" data-lesson="t2l4">
+      <div class="lh"><div class="no">٤</div><div><h3>بطاقتك — أول حاجة كاملة من صنعك</h3><span class="state" data-state>لسه</span></div></div>
+      <div class="body">
+        <p>هنجمع كل اللي اتعلمته في حاجة واحدة: بطاقة تعريفية عليك. عنوان، صورة، سطر عنك، وإطار حوالين البطاقة.</p>
+        <p>الإطار والحشو الداخلي بيتكتبوا كده — الحشو هو المسافة بين الإطار والكلام:</p>
+        <div class="ex">border: 2px solid red;
+padding: 16px;</div>
+        <p>لو ظبطت دي، تبقى عملت أول صفحة ويب كاملة بإيدك.</p>
+        <div class="tip">خد وقتك هنا. التمرين ده هو اللي هتقوله لحد بعد كده: «أنا عملته بنفسي».</div>
+      </div>
+      <div class="lab" data-lab="t2l4"></div>
+    </article>
+
+    <div class="quiz" data-quiz="q2"></div>
+
+    <div class="stampbox">
+      <div class="stamp" data-stamp><b>تم</b><span>ASHRE</span></div>
+      <h3>خلصت أول مسارين</h3>
+      <p data-finish-note>التمارين اللي خلصتها محفوظة على جهازك، فتقدر تقفل الصفحة وترجع تكمل من نفس المكان.</p>
+      <div class="next">
+        <a href="#start">شوف الخريطة</a>
+        <a href="https://www.youtube.com/@MO_ASHRE" target="_blank" rel="noopener">تابع الجديد على يوتيوب</a>
       </div>
     </div>
   </div>
@@ -113,5 +256,6 @@
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/programming.js"></script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>
