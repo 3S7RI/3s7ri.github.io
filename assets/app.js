@@ -43,6 +43,13 @@
     t.innerHTML = html.trim();
     return t.content.firstElementChild;
   }
+  function md(html) {
+    return String(html)
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/(^|\n)#{1,6}\s*/g, '$1')
+      .replace(/(^|\n)[*\u2022-]\s+/g, '$1• ');
+  }
+
   function ltrNums(html) {
     return String(html).replace(/(\+?[0-9]{7,15})/g, function (m) { return '<span class="ltrnum">' + m + '</span>'; });
   }
@@ -449,10 +456,10 @@
         add(fallbackHtml, 'bot');
         return;
       }
-      add('…', 'bot');
+      add('<span class="typing"><i></i><i></i><i></i></span>', 'bot');
       var last = body.lastElementChild;
       ask(q).then(function (a) {
-        last.innerHTML = a ? ltrNums(esc(a)).replace(/\n/g, '<br>') : fallbackHtml;
+        last.innerHTML = a ? md(ltrNums(esc(a))).replace(/\n/g, '<br>') : fallbackHtml;
         body.scrollTop = body.scrollHeight;
       }).catch(function () {
         last.innerHTML = fallbackHtml;
