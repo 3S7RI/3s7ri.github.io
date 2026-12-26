@@ -57,6 +57,8 @@
   function mountSound() {
     var btn = doc.querySelector('[data-snd]');
     if (!btn) return;
+    btn.classList.add('sndfloat');
+    document.body.appendChild(btn);
     paint(btn);
     btn.addEventListener('click', function () {
       on = !on;
