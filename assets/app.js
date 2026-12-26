@@ -394,7 +394,7 @@
       var url = CFG.assistant.replace(/\/$/, '');
       var cb = 'ashre_cb_' + Math.random().toString(36).slice(2);
       var s = document.createElement('script'), done = false;
-      var timer = setTimeout(function () { finish(new Error('timeout')); }, 22000);
+      var timer = setTimeout(function () { finish(new Error('timeout')); }, 45000);
       function finish(err, val) {
         if (done) return;
         done = true;
