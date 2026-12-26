@@ -119,7 +119,9 @@
       if (S.cur >= FLAT.length) S.cur = FLAT.length - 1;
       paintRail();
       paintProgress();
-      openLesson(S.cur, true);
+      route();
+      window.addEventListener('hashchange', route);
+      window.addEventListener('resize', fitScreen);
     }).catch(function (err) {
       var host = document.getElementById('lessonHost');
       if (host) host.innerHTML = '<div class="task"><div class="tq">الدروس مش راضية تحمّل (' + esc(err.message) +
@@ -142,7 +144,7 @@
     if (num) num.textContent = completedLessons() + ' من ' + FLAT.length;
     if (bar) bar.style.width = (FLAT.length ? Math.round((completedLessons() / FLAT.length) * 100) : 0) + '%';
     if (note) note.textContent = (S.lDone && S.lDone[ref.f]) ? 'الدرس ده خلص ✓' : 'الدرس الحالي — كمّل تدريباته';
-    if (lab) lab.textContent = ref.stageTitle || '';
+    if (lab) lab.textContent = String(ref.stageTitle || '').split('—')[0].trim();
     var dots = $('[data-tdots]');
     if (dots) {
       dots.innerHTML = '';
@@ -193,82 +195,146 @@
         var st = document.getElementById('stage');
         if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    }).catch(function () {
+    }).catch(function (err) {
+      if (window.console) console.error(err);
       if (host) host.innerHTML = '<div class="task"><div class="tq">الدرس مش راضية تحمّل. جرّب تحديث الصفحة.</div></div>';
     });
   }
 
-  function paintLesson(L, i) {
-    var host = document.getElementById('lessonHost');
-    if (!host) return;
-    host.innerHTML = '';
-    var box = el('div', 'lessonbox');
-    box.appendChild(el('div', 'lhead', '<div class="lnum">' + (i + 1) + '</div><div><h2>' + esc(L.title) +
-      '</h2><span class="goal">' + esc(L.goal || '') + '</span></div>'));
-
-    if (L.terms && L.terms.length) {
-      var tw = el('div', 'terms');
-      L.terms.forEach(function (t) {
-        tw.appendChild(el('span', 'gterm', '<b>' + esc(t[0]) + '</b><i>' + esc(t[1]) + '</i>' + (t[2] ? '<s>' + esc(t[2]) + '</s>' : '')));
-      });
-      box.appendChild(tw);
-    }
-
-    if (L.teach) {
-      var teach = el('div', 'teach');
-      (Array.isArray(L.teach) ? L.teach : [L.teach]).forEach(function (h) { teach.appendChild(el('div', 'tline', h)); });
-      box.appendChild(teach);
-    }
-    if (L.demo) box.appendChild(buildDemo(L.demo));
-
-    var ti = firstUndone(L, i);
-    if (ti < 0) {
-      box.appendChild(lessonDoneCard(L, i));
-    } else {
-      box.appendChild(buildTask(L, i, ti));
-    }
-
-    if (allDone()) {
-      var db = el('div', 'donebox');
-      db.innerHTML = '<div class="stampbig"><b>تم</b><span>ASHRE</span></div><h3>خلصت المرحلة كاملة</h3>' +
-        '<p>عدّيت ' + FLAT.length + ' درس في المرحلة دي. المرحلة اللي بعدها بتنزل لوحدها — تابع القناة عشان تعرف أول ما تفتح.</p>' +
-        '<div class="next"><a href="https://www.youtube.com/@MO_ASHRE" target="_blank" rel="noopener">تابع الجديد على يوتيوب</a></div>';
-      box.appendChild(db);
-      if (!paintLesson._stamped) { paintLesson._stamped = true; setTimeout(function () { sfx('done'); }, 300); }
-    }
-
-    host.appendChild(box);
-    paintProgress();
-    paintRail();
-  }
-  function allDone() {
-    var n = 0;
-    FLAT.forEach(function (r) { if (r.locked) return; if (S.lDone && S.lDone[r.f]) n++; });
-    return n > 0 && n === FLAT.filter(function (r) { return !r.locked; }).length;
-  }
   function firstUndone(L, i) {
     var t = L.tasks || [];
     for (var x = 0; x < t.length; x++) { if (!taskPassed(i, x)) return x; }
     return -1;
   }
-  function lessonDoneCard(L, i) {
-    var d = el('div', 'task');
-    d.appendChild(el('div', 'tq', '<b>خلصت الدرس ✓</b> كل تدريبات «' + esc(L.title) + '» عدّت.'));
-    var acts = el('div', 'tacts');
-    var nb = el('button', 'go', i + 1 < FLAT.length ? 'الدرس اللي بعده →' : 'خلصت كل الدروس المتاحة');
-    nb.type = 'button';
-    nb.addEventListener('click', function () {
-      if (i + 1 < FLAT.length) openLesson(i + 1);
-      else { sfx('done'); }
-    });
-    acts.appendChild(nb);
-    d.appendChild(acts);
-    return d;
+  function allDone() {
+    var n = 0, tot = 0;
+    FLAT.forEach(function (r) { if (r.locked) return; tot++; if (S.lDone && S.lDone[r.f]) n++; });
+    return tot > 0 && n === tot;
   }
   function markLessonDone(L, i) {
     S.lDone = S.lDone || {};
     S.lDone[FLAT[i].f] = 1;
     save();
+  }
+  function fitScreen() {
+    var host = document.getElementById('lessonHost');
+    if (!host) return;
+    var r = host.getBoundingClientRect();
+    var h = window.innerHeight - r.top - 14;
+    if (h < 320) h = 320;
+    if (h > 820) h = 820;
+    host.style.height = h + 'px';
+  }
+
+  function setStep(txt) {
+    var e = document.querySelector('[data-step]');
+    if (e) e.textContent = txt;
+  }
+
+  /* ---------- تحميل وعرض ---------- */
+  function loadLesson(i) {
+    if (!FLAT[i]) return Promise.reject(new Error('no lesson'));
+    return fetchJSON(FLAT[i].f).then(function (L) { CACHE[FLAT[i].f] = L; return L; });
+  }
+  function openLesson(i) {
+    if (i < 0) i = 0;
+    S.cur = i; save();
+    document.body.classList.remove('training');
+    var host = document.getElementById('lessonHost');
+    if (host) host.innerHTML = '<div class="loading"><i></i><span>بيحمّل الدرس…</span></div>';
+    loadLesson(i).then(function (L) {
+      renderLessonPage(L, i);
+    }).catch(function () {
+      if (host) host.innerHTML = '<div class="task"><div class="tq">الدرس مش راضية تحمّل. جرّب تحديث الصفحة.</div></div>';
+    });
+  }
+  function openTrain(i, ti) {
+    S.cur = i; save();
+    document.body.classList.add('training');
+    var host = document.getElementById('lessonHost');
+    if (host) host.innerHTML = '<div class="loading"><i></i><span>بيحمّل التدريب…</span></div>';
+    loadLesson(i).then(function (L) {
+      var n = (L.tasks || []).length;
+      if (ti < 0) ti = 0;
+      if (ti >= n) { location.hash = '#/l/' + i; return; }
+      renderTrainPage(L, i, ti);
+      sfx('open');
+    }).catch(function (err) {
+      if (window.console) console.error(err);
+      if (host) host.innerHTML = '<div class="task"><div class="tq">التدريب مش راضي يحمّل. جرّب تحديث الصفحة.</div></div>';
+    });
+  }
+
+  /* ---------- صفحة الدرس ---------- */
+  function renderLessonPage(L, i) {
+    var host = document.getElementById('lessonHost');
+    if (!host) return;
+    host.innerHTML = '';
+    var sc = el('div', 'screen lessonpg in');
+    var body = el('div', 'sbody');
+    body.appendChild(el('div', 'stitle', '<span>الدرس ' + (i + 1) + '</span><b>' + esc(L.title) + '</b>'));
+    if (L.terms && L.terms.length) {
+      var tw = el('div', 'terms');
+      L.terms.forEach(function (t) {
+        tw.appendChild(el('span', 'gterm', '<b>' + esc(t[0]) + '</b><i>' + esc(t[1]) + '</i>' + (t[2] ? '<s>' + esc(t[2]) + '</s>' : '')));
+      });
+      body.appendChild(tw);
+    }
+    if (L.teach) {
+      var teach = el('div', 'teach');
+      (Array.isArray(L.teach) ? L.teach : [L.teach]).forEach(function (h) { teach.appendChild(el('div', 'tline', h)); });
+      body.appendChild(teach);
+    }
+    if (L.demo) body.appendChild(buildDemo(L.demo));
+    sc.appendChild(body);
+
+    var acts = el('div', 'sacts');
+    var ti = firstUndone(L, i);
+    var doneLesson = !!((S.lDone || {})[FLAT[i].f]);
+    if (!doneLesson && ti >= 0) {
+      var b = el('button', 'go', ti === 0 ? 'ابدأ التدريب →' : 'كمّل من تدريب ' + (ti + 1) + ' →');
+      b.type = 'button';
+      b.addEventListener('click', function () { location.hash = '#/t/' + i + '/' + ti; });
+      acts.appendChild(b);
+    } else {
+      acts.appendChild(el('div', 'doneflag', 'الدرس خلص ✓'));
+      if (i + 1 < FLAT.length) {
+        var nb = el('button', 'go', 'الدرس اللي بعده →');
+        nb.type = 'button';
+        nb.addEventListener('click', function () { location.hash = '#/l/' + (i + 1); });
+        acts.appendChild(nb);
+      }
+    }
+    sc.appendChild(acts);
+    host.appendChild(sc);
+    setStep(doneLesson ? 'الدرس خلص ✓' : 'شرح الدرس');
+    paintProgress();
+    paintRail();
+    fitScreen();
+  }
+
+  /* ---------- صفحة التدريب ---------- */
+  function renderTrainPage(L, i, ti) {
+    var host = document.getElementById('lessonHost');
+    if (!host) return;
+    var sc = buildTask(L, i, ti);
+    host.innerHTML = '';
+    sc.className += ' in';
+    host.appendChild(sc);
+    setStep('تدريب ' + (ti + 1) + ' من ' + (L.tasks || []).length);
+    paintProgress();
+    paintRail();
+    fitScreen();
+  }
+
+  /* ---------- التوجيه ---------- */
+  function route() {
+    var h = location.hash || '';
+    var mt = h.match(/^#\/t\/(\d+)\/(\d+)/);
+    var ml = h.match(/^#\/l\/(\d+)/);
+    if (mt) { openTrain(+mt[1], +mt[2]); return; }
+    if (ml) { openLesson(+ml[1]); return; }
+    location.replace('#/l/' + S.cur);
   }
 
   /* ---------- عناصر مشتركة ---------- */
@@ -297,13 +363,11 @@
     if (last) markLessonDone(L, i);
     paintProgress();
     if (!acts.querySelector('.go')) {
-      var b = el('button', 'go', last ? 'كمّل الدرس →' : 'التدريب اللي بعده →');
+      var b = el('button', 'go', last ? 'خلصت التدريب →' : 'التدريب اللي بعده →');
       b.type = 'button';
       b.addEventListener('click', function () {
         sfx('open');
-        paintLesson(L, i);
-        var t = document.querySelector('.task');
-        if (t) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        location.hash = last ? ('#/l/' + i) : ('#/t/' + i + '/' + (ti + 1));
       });
       acts.appendChild(b);
     }
@@ -345,12 +409,20 @@
 
   function buildTask(L, i, ti) {
     var T = L.tasks[ti];
-    var w = el('div', 'task');
-    w.appendChild(el('div', 'tbar', '<span class="kind">' + (KIND[T.t] || 'تدريب') + '</span><span class="cnt">تدريب ' +
+    var w = el('div', 'screen taskscr');
+    var body = el('div', 'sbody');
+    body.appendChild(el('div', 'tbar', '<span class="kind">' + (KIND[T.t] || 'تدريب') + '</span><span class="cnt">تدريب ' +
       (ti + 1) + ' من ' + L.tasks.length + '</span>'));
-    w.appendChild(el('div', 'tq', '<b>المطلوب:</b> ' + T.q));
+    body.appendChild(el('div', 'tq', '<b>المطلوب:</b> ' + T.q));
 
-    var acts = el('div', 'tacts');
+    var acts = el('div', 'sacts');
+    var back = el('button', 'back', 'السابق');
+    back.type = 'button';
+    back.addEventListener('click', function () {
+      sfx('key');
+      location.hash = ti > 0 ? ('#/t/' + i + '/' + (ti - 1)) : ('#/l/' + i);
+    });
+    acts.appendChild(back);
     var hint = el('div', 'thint', '<b>تلميح:</b> ' + esc(T.hint || ''));
     var hb = el('button', null, 'تلميح');
     hb.type = 'button';
@@ -360,7 +432,13 @@
     var fbBox = el('div', 'tfb');
     var outBox = el('div', 'tout');
 
-    function wrap() { w.appendChild(hint); w.appendChild(fbBox); w.appendChild(acts); return w; }
+    function wrap() {
+      w.appendChild(body);
+      w.appendChild(hint);
+      w.appendChild(fbBox);
+      w.appendChild(acts);
+      return w;
+    }
 
     if (T.t === 'mcq' || T.t === 'tf') {
       var opts = T.t === 'tf' ? ['صح', 'غلط'] : T.opts;
@@ -379,7 +457,7 @@
         });
         box.appendChild(b);
       });
-      w.appendChild(box);
+      body.appendChild(box);
       return wrap();
     }
 
@@ -407,7 +485,7 @@
         row.appendChild(bins);
         list.appendChild(row);
       });
-      w.appendChild(list);
+      body.appendChild(list);
       return wrap();
     }
 
@@ -432,7 +510,7 @@
         });
       }
       paintRows();
-      w.appendChild(ord);
+      body.appendChild(ord);
       var ok = el('button', 'p', 'اتأكد');
       ok.type = 'button';
       ok.addEventListener('click', function () {
@@ -455,7 +533,7 @@
           fw.appendChild(inp);
         }
       });
-      w.appendChild(fw);
+      body.appendChild(fw);
       var cb = el('button', 'p', 'اتأكد');
       cb.type = 'button';
       cb.addEventListener('click', function () {
@@ -473,9 +551,9 @@
     }
 
     if (T.t === 'predict') {
-      w.appendChild(el('div', 'tcode', esc(T.code)));
+      body.appendChild(el('div', 'tcode', esc(T.code)));
       var pt = el('textarea', 'tarea'); pt.rows = 2; pt.placeholder = 'الناتج المتوقع'; pt.style.minHeight = '56px';
-      w.appendChild(pt);
+      body.appendChild(pt);
       var pb = el('button', 'p', 'اتأكد');
       pb.type = 'button';
       pb.addEventListener('click', function () {
@@ -497,7 +575,7 @@
         fcw.appendChild(document.createTextNode(p));
         if (x < cparts.length - 1) { var ci = el('input'); ci.type = 'text'; ci.setAttribute('dir', 'ltr'); fcw.appendChild(ci); }
       });
-      w.appendChild(fcw);
+      body.appendChild(fcw);
       var frb = el('button', 'p', 'شغّل وتحقّق');
       frb.type = 'button';
       frb.addEventListener('click', function () {
@@ -522,7 +600,7 @@
     ta.spellcheck = false;
     ta.value = S.code[taskKey(i, ti)] != null ? S.code[taskKey(i, ti)] : (T.starter || '');
     ta.addEventListener('input', function () { S.code[taskKey(i, ti)] = ta.value; save(); });
-    w.appendChild(ta);
+    body.appendChild(ta);
     var rb = el('button', null, 'شغّل');
     rb.type = 'button';
     rb.addEventListener('click', function () { runJS(ta.value, function (r) { showOut(w, r.out, r.errs); }); });
