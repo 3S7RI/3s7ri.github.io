@@ -1,0 +1,89 @@
+{
+  "title": "المحاذاة العمودية: align-items",
+  "goal": "تعرف تخلي العناصر مستوية في النص عمودياً في صف فليكس.",
+  "terms": [
+    ["align-items", "ألاين إيتمس", "محاذاة الأبناء على المحور العمودي"],
+    ["center", "سينتر", "وسط"],
+    ["stretch", "ستريتش", "يتمدد على الطول"]
+  ],
+  "teach": [
+    "<p><code>align-items</code> وتنطق <b>ألاين إيتمس</b>، بتحاذي الأبناء على <b>المحور التاني</b>. في صف أفقي، ده المحور العمودي.</p>",
+    "<p>القيم: <code>flex-start</code> فوق، و<code>flex-end</code> تحت، و<code>center</code> <b>سينتر</b> في النص عمودياً.</p>",
+    "<p>و<code>stretch</code> <b>ستريتش</b>: بيخلي الأبناء يتمددوا على طول الحاوية، وده الافتراضي. علشان كده عناصر مالهاش <code>height</code> بتطلع بنفس الطول.</p>",
+    "<p>أشهر تركيبة في الدنيا: <code>display: flex; align-items: center; justify-content: center;</code> — بتوسّط أي حاجة في النص بالظبط.</p>",
+    "<p>وفي <code>align-items</code> بتحاذي الأبناء كلهم مع بعض، و<code>align-self</code> بتحاذي ابن واحد لوحده.</p>"
+  ],
+  "demo": {
+    "label": "محاذاة عمودية",
+    "lines": [
+      "align-items: flex-start; → كله فوق",
+      "align-items: center; → كله في النص عمودياً",
+      "align-items: flex-end; → كله تحت",
+      "stretch → كله بنفس الطول"
+    ],
+    "out": "align-items للمحور العمودي، وcenter هي الأشهر"
+  },
+  "tasks": [
+    {
+      "t": "mcq",
+      "q": "عايز الأزرار تستوي في النص عمودياً في شريط. تستخدم إيه؟",
+      "opts": ["align-items: center;", "justify-content: center;", "text-align: center;", "flex-direction: column;"],
+      "a": 0,
+      "hint": "المحور العمودي.",
+      "why": "align-items بتحاذي على المحور العمودي في الصف."
+    },
+    {
+      "t": "tf",
+      "q": "align-items: stretch بيخلي الأبناء يتمددوا على طول الحاوية.",
+      "a": true,
+      "hint": "الكلمة معناها يتمدد.",
+      "why": "stretch بيمد الأبناء اللي مالهاش ارتفاع محدد."
+    },
+    {
+      "t": "fill",
+      "q": "كمّل: توسيط كامل أفقي وعمودي.",
+      "tpl": ".center { display: flex; justify-content: center; align-items: ______; }",
+      "answers": ["center"],
+      "hint": "نفس قيمة التوسيط.",
+      "why": "center في الاتنين بيعمل توسيط كامل."
+    },
+    {
+      "t": "classify",
+      "q": "صنّف: الخاصية دي بتحاذي على أي محور؟",
+      "cats": ["المحور الرئيسي", "المحور التاني"],
+      "items": [
+        { "t": "justify-content", "c": 0 },
+        { "t": "align-items", "c": 1 },
+        { "t": "align-self", "c": 1 },
+        { "t": "justify-content: center;", "c": 0 }
+      ],
+      "hint": "justify = رئيسي، align = التاني.",
+      "why": "justify-content للمحور الرئيسي، وalign-* للمحور التاني."
+    },
+    {
+      "t": "order",
+      "q": "رتّب: إزاي توسّط عنصر في صندوق بالظبط؟",
+      "lines": [
+        "تحط display: flex على الصندوق",
+        "تحدد justify-content: center",
+        "تحدد align-items: center",
+        "العنصر يبقى في النص أفقي وعمودي"
+      ],
+      "hint": "الفليكس، وبعدها محورين.",
+      "why": "التوسيط الكامل محتاج المحورين الاتنين."
+    },
+    {
+      "t": "mcq",
+      "q": "إيه الفرق بين align-items و align-self؟",
+      "opts": [
+        "الأول لكل الأبناء، والتاني لابن واحد",
+        "مفيش فرق",
+        "التاني للصور بس",
+        "الأول بيشتغل مع الجريد بس"
+      ],
+      "a": 0,
+      "hint": "self معناها نفس.",
+      "why": "align-items بتحاذي الكل، وalign-self بتحاذي العنصر نفسه."
+    }
+  ]
+}
