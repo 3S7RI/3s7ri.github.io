@@ -1,40 +1,321 @@
 {
-  "version": 1,
-  "stages": [
+ "version": 1,
+ "stages": [
+  {
+   "id": "s0",
+   "title": "المرحلة صفر — قبل أي كود",
+   "note": "١٩ درس من تحت الصفر: إيه هو الجهاز، وإيه معنى أمر، وإزاي الكود بيتنفّذ.",
+   "lessons": [
     {
-      "id": "s0",
-      "title": "المرحلة صفر — قبل أي كود",
-      "note": "١٩ درس من تحت الصفر: إيه هو الجهاز، وإيه معنى أمر، وإزاي الكود بيتنفّذ.",
-      "lessons": [
-        { "f": "assets/learn/s0/l01.json", "t": "إيه هو الكمبيوتر؟" },
-        { "f": "assets/learn/s0/l02.json", "t": "الكمبيوتر والموبايل نفس الفكرة" },
-        { "f": "assets/learn/s0/l03.json", "t": "إيه معنى «أمر»؟" },
-        { "f": "assets/learn/s0/l04.json", "t": "البرنامج = قايمة أوامر" },
-        { "f": "assets/learn/s0/l05.json", "t": "الملف والمجلد" },
-        { "f": "assets/learn/s0/l06.json", "t": "الخطأ مش نهاية العالم" },
-        { "f": "assets/learn/s0/l07.json", "t": "مين بيكتب البرامج؟" },
-        { "f": "assets/learn/s0/l08.json", "t": "إيه هي لغة البرمجة؟" },
-        { "f": "assets/learn/s0/l09.json", "t": "التيرمنال: أول أمر" },
-        { "f": "assets/learn/s0/l10.json", "t": "الكود بيتنفّذ سطر ورا سطر" },
-        { "f": "assets/learn/s0/l11.json", "t": "المتغير (Variable)" },
-        { "f": "assets/learn/s0/l12.json", "t": "النص والرقم (String / Number)" },
-        { "f": "assets/learn/s0/l13.json", "t": "الطباعة (console.log)" },
-        { "f": "assets/learn/s0/l14.json", "t": "نغيّر القيمة" },
-        { "f": "assets/learn/s0/l15.json", "t": "الشرط (if)" },
-        { "f": "assets/learn/s0/l16.json", "t": "غير كده (else)" },
-        { "f": "assets/learn/s0/l17.json", "t": "التكرار (loop)" },
-        { "f": "assets/learn/s0/l18.json", "t": "الدالة (function)" },
-        { "f": "assets/learn/s0/l19.json", "t": "مراجعة المرحلة صفر" }
-      ]
+     "f": "assets/learn/s0/l01.json",
+     "t": "إيه هو الكمبيوتر؟"
     },
     {
-      "id": "s1",
-      "title": "المرحلة واحدة — أول صفحة ويب",
-      "locked": true,
-      "lessons": [
-        { "f": "assets/learn/s1/l01.json", "t": "إيه هي صفحة الويب؟" },
-        { "f": "assets/learn/s1/l02.json", "t": "أول وسم: العنوان" }
-      ]
+     "f": "assets/learn/s0/l02.json",
+     "t": "الكمبيوتر والموبايل نفس الفكرة"
+    },
+    {
+     "f": "assets/learn/s0/l03.json",
+     "t": "إيه معنى «أمر»؟"
+    },
+    {
+     "f": "assets/learn/s0/l04.json",
+     "t": "البرنامج = قايمة أوامر"
+    },
+    {
+     "f": "assets/learn/s0/l05.json",
+     "t": "الملف والمجلد"
+    },
+    {
+     "f": "assets/learn/s0/l06.json",
+     "t": "الخطأ مش نهاية العالم"
+    },
+    {
+     "f": "assets/learn/s0/l07.json",
+     "t": "مين بيكتب البرامج؟"
+    },
+    {
+     "f": "assets/learn/s0/l08.json",
+     "t": "إيه هي لغة البرمجة؟"
+    },
+    {
+     "f": "assets/learn/s0/l09.json",
+     "t": "التيرمنال: أول أمر"
+    },
+    {
+     "f": "assets/learn/s0/l10.json",
+     "t": "الكود بيتنفّذ سطر ورا سطر"
+    },
+    {
+     "f": "assets/learn/s0/l11.json",
+     "t": "المتغير (Variable)"
+    },
+    {
+     "f": "assets/learn/s0/l12.json",
+     "t": "النص والرقم (String / Number)"
+    },
+    {
+     "f": "assets/learn/s0/l13.json",
+     "t": "الطباعة (console.log)"
+    },
+    {
+     "f": "assets/learn/s0/l14.json",
+     "t": "نغيّر القيمة"
+    },
+    {
+     "f": "assets/learn/s0/l15.json",
+     "t": "الشرط (if)"
+    },
+    {
+     "f": "assets/learn/s0/l16.json",
+     "t": "غير كده (else)"
+    },
+    {
+     "f": "assets/learn/s0/l17.json",
+     "t": "التكرار (loop)"
+    },
+    {
+     "f": "assets/learn/s0/l18.json",
+     "t": "الدالة (function)"
+    },
+    {
+     "f": "assets/learn/s0/l19.json",
+     "t": "مراجعة المرحلة صفر"
     }
-  ]
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "المرحلة واحدة — أول صفحة ويب",
+   "locked": true,
+   "lessons": [
+    {
+     "f": "assets/learn/s1/l01.json",
+     "t": "إيه هي صفحة الويب؟"
+    },
+    {
+     "f": "assets/learn/s1/l02.json",
+     "t": "أول وسم: العنوان"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "المرحلة تلاتة — جافاسكريبت في الصفحة",
+   "locked": true,
+   "lessons": [
+    {
+     "f": "assets/learn/s3/l01.json",
+     "t": "الجافاسكريبت: عقل الصفحة"
+    },
+    {
+     "f": "assets/learn/s3/l02.json",
+     "t": "أول كود: وسم script"
+    },
+    {
+     "f": "assets/learn/s3/l03.json",
+     "t": "الكونسول: شباك الناتج"
+    },
+    {
+     "f": "assets/learn/s3/l04.json",
+     "t": "الخطأ في الكونسول بيقول لك فين"
+    },
+    {
+     "f": "assets/learn/s3/l05.json",
+     "t": "التعليق: كود المتصفح بيطنّشه"
+    },
+    {
+     "f": "assets/learn/s3/l06.json",
+     "t": "الجملة والفاصلة المنقوطة"
+    },
+    {
+     "f": "assets/learn/s3/l07.json",
+     "t": "الكود في ملف خارجي: src"
+    },
+    {
+     "f": "assets/learn/s3/l08.json",
+     "t": "مكان الكود في الصفحة"
+    },
+    {
+     "f": "assets/learn/s3/l09.json",
+     "t": "الكود بيتنفّذ من فوق لتحت"
+    },
+    {
+     "f": "assets/learn/s3/l10.json",
+     "t": "مراجعة: أول جزء من المرحلة"
+    },
+    {
+     "f": "assets/learn/s3/l11.json",
+     "t": "النص القالبي: تكتب نص فيه متغير"
+    },
+    {
+     "f": "assets/learn/s3/l12.json",
+     "t": "القايمة: أول مصفوفة"
+    },
+    {
+     "f": "assets/learn/s3/l13.json",
+     "t": "مكان العنصر في القايمة"
+    },
+    {
+     "f": "assets/learn/s3/l14.json",
+     "t": "عدد العناصر: length"
+    },
+    {
+     "f": "assets/learn/s3/l15.json",
+     "t": "الزيادة على القايمة: push"
+    },
+    {
+     "f": "assets/learn/s3/l16.json",
+     "t": "اللف على القايمة"
+    },
+    {
+     "f": "assets/learn/s3/l17.json",
+     "t": "الكائن: بيانات ليها أسماء"
+    },
+    {
+     "f": "assets/learn/s3/l18.json",
+     "t": "تقرا خاصية من كائن"
+    },
+    {
+     "f": "assets/learn/s3/l19.json",
+     "t": "مراجعة: القوايم والكائنات"
+    },
+    {
+     "f": "assets/learn/s3/l20.json",
+     "t": "الشجرة: DOM"
+    },
+    {
+     "f": "assets/learn/s3/l21.json",
+     "t": "document: باب الصفحة"
+    },
+    {
+     "f": "assets/learn/s3/l22.json",
+     "t": "هات العنصر بالـ id"
+    },
+    {
+     "f": "assets/learn/s3/l23.json",
+     "t": "هات العنصر بـ querySelector"
+    },
+    {
+     "f": "assets/learn/s3/l24.json",
+     "t": "غيّر النص: textContent"
+    },
+    {
+     "f": "assets/learn/s3/l25.json",
+     "t": "تحط HTML جوه عنصر: innerHTML"
+    },
+    {
+     "f": "assets/learn/s3/l26.json",
+     "t": "غيّر الشكل من الكود: style"
+    },
+    {
+     "f": "assets/learn/s3/l27.json",
+     "t": "الكلاس من الكود: classList"
+    },
+    {
+     "f": "assets/learn/s3/l28.json",
+     "t": "اقرا اللي المستخدم كتبه: value"
+    },
+    {
+     "f": "assets/learn/s3/l29.json",
+     "t": "مراجعة: الشجرة والاختيار والتغيير"
+    },
+    {
+     "f": "assets/learn/s3/l30.json",
+     "t": "إيه هو الحدث؟"
+    },
+    {
+     "f": "assets/learn/s3/l31.json",
+     "t": "اسمع الحدث: addEventListener"
+    },
+    {
+     "f": "assets/learn/s3/l32.json",
+     "t": "حدث الضغط: click"
+    },
+    {
+     "f": "assets/learn/s3/l33.json",
+     "t": "الحدث جه من مين؟"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "المرحلة أربعة — موقع كامل على النت",
+   "locked": true,
+   "lessons": [
+    {
+     "f": "assets/learn/s4/l01.json",
+     "t": "الملف اللي على جهازك محدش بيشوفه"
+    },
+    {
+     "f": "assets/learn/s4/l02.json",
+     "t": "إيه هو السيرفر؟"
+    },
+    {
+     "f": "assets/learn/s4/l03.json",
+     "t": "الاستضافة: تأجير مكان على النت"
+    },
+    {
+     "f": "assets/learn/s4/l04.json",
+     "t": "الرفع والنشر: إزاي ملفاتك توصل للسيرفر"
+    },
+    {
+     "f": "assets/learn/s4/l05.json",
+     "t": "الـ IP: رقم كل جهاز على النت"
+    },
+    {
+     "f": "assets/learn/s4/l06.json",
+     "t": "الدومين: اسم موقعك"
+    },
+    {
+     "f": "assets/learn/s4/l07.json",
+     "t": "الـ DNS: مين بيحوّل الاسم لرقم"
+    },
+    {
+     "f": "assets/learn/s4/l08.json",
+     "t": "تشريح اللينك (URL)"
+    },
+    {
+     "f": "assets/learn/s4/l09.json",
+     "t": "HTTPS والقفل"
+    },
+    {
+     "f": "assets/learn/s4/l10.json",
+     "t": "الطلب والرد (Request / Response)"
+    },
+    {
+     "f": "assets/learn/s4/l11.json",
+     "t": "أكواد الرد: 200 و404 و500"
+    },
+    {
+     "f": "assets/learn/s4/l12.json",
+     "t": "index.html: ليه الصفحة الرئيسية بالاسم ده"
+    },
+    {
+     "f": "assets/learn/s4/l13.json",
+     "t": "المسارات: ملف جنب ملف"
+    },
+    {
+     "f": "assets/learn/s4/l14.json",
+     "t": "حجم الصورة وسرعة الموقع"
+    },
+    {
+     "f": "assets/learn/s4/l15.json",
+     "t": "ليه الموقع بطيء؟"
+    },
+    {
+     "f": "assets/learn/s4/l16.json",
+     "t": "إيه هو الـ API؟"
+    },
+    {
+     "f": "assets/learn/s4/l17.json",
+     "t": "الـ JSON: شكل البيانات"
+    },
+    {
+     "f": "assets/learn/s4/l18.json",
+     "t": "أول طلب من صفحتك: fetch"
+    }
+   ]
+  }
+ ]
 }
