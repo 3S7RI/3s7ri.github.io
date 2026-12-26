@@ -412,7 +412,7 @@
         if (done) return;
         done = true;
         clearTimeout(timer);
-        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        window[cb] = function () {};
         if (s.parentNode) s.parentNode.removeChild(s);
         if (err) reject(err); else resolve(val);
       }
