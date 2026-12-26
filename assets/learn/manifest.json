@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "s0",
+      "title": "المرحلة صفر — قبل أي كود",
+      "note": "١٩ درس من تحت الصفر: إيه هو الجهاز، وإيه معنى أمر، وإزاي الكود بيتنفّذ.",
+      "lessons": [
+        { "f": "assets/learn/s0/l01.json", "t": "إيه هو الكمبيوتر؟" },
+        { "f": "assets/learn/s0/l02.json", "t": "الكمبيوتر والموبايل نفس الفكرة" },
+        { "f": "assets/learn/s0/l03.json", "t": "إيه معنى «أمر»؟" },
+        { "f": "assets/learn/s0/l04.json", "t": "البرنامج = قايمة أوامر" },
+        { "f": "assets/learn/s0/l05.json", "t": "الملف والمجلد" },
+        { "f": "assets/learn/s0/l06.json", "t": "الخطأ مش نهاية العالم" },
+        { "f": "assets/learn/s0/l07.json", "t": "مين بيكتب البرامج؟" },
+        { "f": "assets/learn/s0/l08.json", "t": "إيه هي لغة البرمجة؟" },
+        { "f": "assets/learn/s0/l09.json", "t": "التيرمنال: أول أمر" },
+        { "f": "assets/learn/s0/l10.json", "t": "الكود بيتنفّذ سطر ورا سطر" },
+        { "f": "assets/learn/s0/l11.json", "t": "المتغير (Variable)" },
+        { "f": "assets/learn/s0/l12.json", "t": "النص والرقم (String / Number)" },
+        { "f": "assets/learn/s0/l13.json", "t": "الطباعة (console.log)" },
+        { "f": "assets/learn/s0/l14.json", "t": "نغيّر القيمة" },
+        { "f": "assets/learn/s0/l15.json", "t": "الشرط (if)" },
+        { "f": "assets/learn/s0/l16.json", "t": "غير كده (else)" },
+        { "f": "assets/learn/s0/l17.json", "t": "التكرار (loop)" },
+        { "f": "assets/learn/s0/l18.json", "t": "الدالة (function)" },
+        { "f": "assets/learn/s0/l19.json", "t": "مراجعة المرحلة صفر" }
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "المرحلة واحدة — أول صفحة ويب",
+      "locked": true,
+      "lessons": [
+        { "f": "assets/learn/s1/l01.json", "t": "إيه هي صفحة الويب؟" },
+        { "f": "assets/learn/s1/l02.json", "t": "أول وسم: العنوان" }
+      ]
+    }
+  ]
+}
