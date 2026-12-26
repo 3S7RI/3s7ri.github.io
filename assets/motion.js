@@ -144,7 +144,20 @@
     }
   }
 
+  function trainCta() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#stage"], a[data-prog-link]');
+      if (!a) return;
+      e.preventDefault();
+      var m = /^#\/l\/(\d+)/.exec(location.hash || '');
+      var i = m ? m[1] : '0';
+      location.hash = '#/t/' + i + '/0';
+      window.scrollTo(0, 0);
+    }, true);
+  }
+
   function init() {
+    trainCta();
     window.addEventListener('hashchange', function () { setTimeout(routeTop, 60); });
     setTimeout(routeTop, 200);
     mountSound();
