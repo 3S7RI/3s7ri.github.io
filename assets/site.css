@@ -290,8 +290,11 @@ body.mode-terminal .brand b{font-family:var(--fm)}
 .tier .p span{font-family:var(--fb);font-size:11px;color:var(--dim)}
 
 /* ---- assistant ---- */
-.fab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:120;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;
-  border:2px solid #fff2;box-shadow:0 8px 26px rgba(0,0,0,.5);font-family:var(--fk);font-size:11px;display:grid;place-items:center;cursor:pointer}
+.fab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:120;width:56px;height:56px;border-radius:50%;background:#121214;color:var(--paper);
+  border:2px solid rgba(242,239,230,.55);box-shadow:0 8px 26px rgba(0,0,0,.5);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}
+.fab .sealch{font-family:var(--fk);font-size:25px;line-height:1;transform:translateY(-1px);color:#f2efe6}
+.fab .dot{position:absolute;top:-1px;inset-inline-end:-1px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #0a0a0b;display:none}
+.fab.has-new .dot{display:block}
 .fab:hover{transform:translateY(-2px)}
 #chat{position:fixed;inset-inline-end:12px;bottom:84px;z-index:121;width:min(370px,calc(100vw - 24px));max-height:min(560px,72vh);
   display:none;flex-direction:column;background:#0b0b0c;border:2px solid var(--paper);box-shadow:10px 10px 0 rgba(226,35,26,.8)}
