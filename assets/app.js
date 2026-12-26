@@ -3,7 +3,8 @@
   'use strict';
 
   var CFG = {
-    // ضع هنا رابط الـ Worker بعد إنشائه (بدون / في الآخر). فاضي = استخدام النسخة المحفوظة.
+    // رابط تطبيق الويب (Google Apps Script) اللي بيرد على أسئلة الزوار. بدون / في الآخر.
+    assistant: 'https://script.google.com/macros/s/AKfycbzZShvZ-lxNRuFYzbDNaKq6NW4qoypju7amoPti24YRaxE2HdLIaV0xztxqPiV_wqKv/exec',
     worker: '',
     channelId: 'UCV10hXUxH96Uv7Zb8Mmp2MA',
     handle: '@MO_ASHRE'
@@ -390,6 +391,30 @@
   }
 
   /* ---------- assistant ---------- */
+  function ask(q) {
+    return new Promise(function (resolve, reject) {
+      var url = CFG.assistant.replace(/\/$/, '');
+      var cb = 'ashre_cb_' + Math.random().toString(36).slice(2);
+      var s = document.createElement('script'), done = false;
+      var timer = setTimeout(function () { finish(new Error('timeout')); }, 22000);
+      function finish(err, val) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (err) reject(err); else resolve(val);
+      }
+      window[cb] = function (d) {
+        if (d && d.ok && d.answer) finish(null, d.answer);
+        else finish(new Error((d && d.error) || 'no_answer'));
+      };
+      s.onerror = function () { finish(new Error('neterr')); };
+      s.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q) + '&cb=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+
   function initChat() {
     var fab = document.querySelector('.fab'), chat = document.getElementById('chat');
     if (!fab || !chat) return;
@@ -413,21 +438,21 @@
       if (!q) return;
       add(esc(q), 'me');
       input.value = '';
-      if (!CFG.worker) {
-        add('المساعد لسه بيتركّب على السيرفر. لحد ما يشتغل، تواصل مع عشري مباشرة: ' +
-          '<a href="' + CONTACT.whatsapp + '" target="_blank" rel="noopener">واتساب ' + CONTACT.whatsappText + '</a> أو ' +
-          '<a href="' + CONTACT.telegram + '" target="_blank" rel="noopener">تليجرام</a>.', 'bot');
+      var fallbackHtml = 'مش قادر أرد دلوقتي. تواصل مع عشري مباشرة: ' +
+        '<a href="' + CONTACT.whatsapp + '" target="_blank" rel="noopener">واتساب ' + CONTACT.whatsappText + '</a> أو ' +
+        '<a href="' + CONTACT.telegram + '" target="_blank" rel="noopener">تليجرام</a>.';
+      if (!CFG.assistant) {
+        add(fallbackHtml, 'bot');
         return;
       }
       add('…', 'bot');
       var last = body.lastElementChild;
-      fetch(CFG.worker.replace(/\/$/, '') + '/chat', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ message: q, history: [] })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        last.innerHTML = j.reply ? j.reply : 'مش قادر أرد دلوقتي — كلم عشري على واتساب: ' + CONTACT.whatsappText;
+      ask(q).then(function (a) {
+        last.innerHTML = a ? esc(a).replace(/\n/g, '<br>') : fallbackHtml;
+        body.scrollTop = body.scrollHeight;
       }).catch(function () {
-        last.innerHTML = 'الخدمة مش متاحة دلوقتي. تواصل مع عشري: <a href="' + CONTACT.whatsapp + '" target="_blank">واتساب</a>.';
+        last.innerHTML = fallbackHtml;
+        body.scrollTop = body.scrollHeight;
       });
     });
   }
