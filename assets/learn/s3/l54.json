@@ -1,0 +1,121 @@
+{
+  "title": "مراجعة: التخزين",
+  "goal": "تربط setItem وgetItem وJSON في دورة حفظ وقراءة كاملة.",
+  "terms": [
+    [
+      "setItem",
+      "سِت آيتم",
+      "حفظ"
+    ],
+    [
+      "getItem",
+      "جِت آيتم",
+      "جلب"
+    ],
+    [
+      "JSON",
+      "جيسون",
+      "صيغة نصية للبيانات"
+    ],
+    [
+      "removeItem",
+      "ريموف آيتم",
+      "مسح مفتاح"
+    ]
+  ],
+  "teach": [
+    "<p>دورة الحفظ كاملة: عندك قايمة ← <code>JSON.stringify</code> ← <code>setItem</code>. ودورة القراءة: <code>getItem</code> ← <code>JSON.parse</code> ← قايمة.</p>",
+    "<p>وأول ما الصفحة تفتح، لازم تشوف: في حاجة محفوظة ولا لأ؟ لو <code>getItem</code> رجعت <code>null</code>، ابدأ بقايمة فاضية.</p>",
+    "<p>ولو عايز تمسح، <code>removeItem</code> لمفتاح واحد و<code>clear</code> للكل.</p>",
+    "<p>الدرس ده تدريب على الدورة دي بالترتيب الصح.</p>"
+  ],
+  "demo": {
+    "label": "الدورة الكاملة",
+    "lines": [
+      "حفظ: setItem('tasks', JSON.stringify(data))",
+      "قراءة: JSON.parse(getItem('tasks'))",
+      "لو null ← ابدأ بقايمة فاضية",
+      "مسح: removeItem('tasks')"
+    ],
+    "out": "حفظ وقراءة بنفس المفتاح ونفس الصيغة"
+  },
+  "tasks": [
+    {
+      "t": "fill",
+      "q": "كمّل: عايز أحفظ قايمة في التخزين: localStorage.setItem('tasks', JSON.______(data))",
+      "tpl": "localStorage.setItem('tasks', JSON.___(data))",
+      "answers": [
+        "stringify"
+      ],
+      "hint": "بيانات لنص.",
+      "why": "stringify بتحوّل القايمة لنص."
+    },
+    {
+      "t": "classify",
+      "q": "صنّف: الخطوة دي بتحصل إمتى؟",
+      "cats": [
+        "قبل الحفظ",
+        "بعد الجلب"
+      ],
+      "items": [
+        {
+          "t": "JSON.stringify",
+          "c": 0
+        },
+        {
+          "t": "JSON.parse",
+          "c": 1
+        },
+        {
+          "t": "setItem",
+          "c": 0
+        },
+        {
+          "t": "getItem",
+          "c": 1
+        }
+      ],
+      "hint": "تحويل قبل الحفظ، وتحويل تاني بعد الجلب.",
+      "why": "كل خطوة في مكانها."
+    },
+    {
+      "t": "predict",
+      "q": "إيه اللي هيطلع في الكونسول؟",
+      "code": "let data = ['أ'];\nlet text = JSON.stringify(data);\nlet back = JSON.parse(text);\nconsole.log(back.length);",
+      "hint": "راح ورجع.",
+      "why": "القايمة رجعت بعنصر واحد، فالناتج 1"
+    },
+    {
+      "t": "order",
+      "q": "رتّب: إزاي تحفظ قايمة وترجعها.",
+      "lines": [
+        "تحوّل القايمة لنص بـstringify",
+        "تحفظ النص بـsetItem",
+        "تجيب النص بـgetItem",
+        "تحوّل النص لقايمة بـparse"
+      ],
+      "hint": "التحويل قبل الحفظ.",
+      "why": "الترتيب ده هو الدورة الصح."
+    },
+    {
+      "t": "tf",
+      "q": "لو getItem رجعت null، معناها إن مفيش حاجة محفوظة.",
+      "a": true,
+      "hint": "أول زيارة.",
+      "why": "null معناها مفيش قيمة."
+    },
+    {
+      "t": "mcq",
+      "q": "نسيت تعمل parse بعد getItem. إيه اللي هيحصل؟",
+      "opts": [
+        "هتشتغل على نص مش قايمة والأخطاء هتبدأ",
+        "بيشتغل عادي",
+        "القايمة بترجع لوحدها",
+        "التخزين بيتمسح"
+      ],
+      "a": 0,
+      "hint": "النص مش قايمة.",
+      "why": "النص مش عنده عناصر زي القايمة."
+    }
+  ]
+}
