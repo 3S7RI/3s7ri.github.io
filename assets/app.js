@@ -394,7 +394,8 @@
     var fab = document.querySelector('.fab'), chat = document.getElementById('chat');
     if (!fab || !chat) return;
     var body = chat.querySelector('.body'), form = chat.querySelector('form'), input = chat.querySelector('input');
-    fab.addEventListener('click', function () { chat.classList.toggle('on'); if (chat.classList.contains('on')) input.focus(); });
+    var greeted = false;
+    fab.addEventListener('click', function () { chat.classList.toggle('on'); if (chat.classList.contains('on')) { fab.classList.remove('has-new'); input.focus(); } });
     chat.querySelector('.close').addEventListener('click', function () { chat.classList.remove('on'); });
     function add(text, who) {
       var d = document.createElement('div');
@@ -402,8 +403,10 @@
       d.innerHTML = text;
       body.appendChild(d);
       body.scrollTop = body.scrollHeight;
+      if (who === 'bot' && greeted && !chat.classList.contains('on')) fab.classList.add('has-new');
     }
     add('أهلًا 👋 أنا مساعد الموقع. اسألني عن القناة أو أي فيديو، ولو محتاج حاجة مش لاقيها هديك وسيلة تواصل مع عشري مباشرة.', 'bot');
+    greeted = true;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = input.value.trim();
