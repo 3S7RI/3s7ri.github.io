@@ -136,7 +136,17 @@
     });
   }
 
+  function routeTop() {
+    var h = location.hash || '';
+    if (h.indexOf('#/t/') === 0 || h.indexOf('#/l/') === 0 || h === '#start') {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollLeft = 0;
+    }
+  }
+
   function init() {
+    window.addEventListener('hashchange', function () { setTimeout(routeTop, 60); });
+    setTimeout(routeTop, 200);
     mountSound();
     wireSounds();
     if (reduce) { root.classList.add('no-motion'); return; }
