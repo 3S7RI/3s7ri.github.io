@@ -411,3 +411,6 @@ body.nav-open .navscrim{opacity:1;pointer-events:auto}
   .sndbtn.sndfloat{inset-inline-start:calc(236px + 16px)}
 }
 @media (max-width:999px){.navtoggle span{display:none}}
+
+/* safe-area footer for floating buttons on phones */
+@media (max-width:520px){footer{padding-bottom:104px}}
