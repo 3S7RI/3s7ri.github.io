@@ -22,8 +22,8 @@ h1,h2,h3{margin:0;font-weight:700}
 nav{display:none;gap:26px;margin-inline-start:auto;font-size:14px;color:#cfcabf}
 nav a{padding:4px 0;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--red);color:#fff}
-.cta{margin-inline-start:auto;background:var(--paper);color:#0a0a0b;font-family:var(--fk);font-weight:600;font-size:13px;padding:10px 16px;border:2px solid var(--paper);white-space:nowrap}
-.cta:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cta{margin-inline-start:auto;background:transparent;color:var(--paper);font-family:var(--fk);font-weight:600;font-size:13px;padding:10px 16px;border:2px solid var(--paper);white-space:nowrap}
+.cta:hover{background:transparent;border-color:var(--red);color:var(--red)}
 nav + .cta{margin-inline-start:0}
 
 /* ---------- hero ---------- */
@@ -256,7 +256,7 @@ body.mode-terminal .brand b{font-family:var(--fm)}
 .tl .node p{font-size:14px;line-height:1.85;color:#c8c3b8;margin:0;max-width:640px}
 
 /* ---- hall of fame ---- */
-.hall{padding:40px 0 70px}
+.hall{padding:40px 0 150px}
 .hall .rank{display:grid;gap:16px;margin-top:26px}
 .hitem{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;border:2px solid var(--line);padding:10px}
 .hitem:hover{border-color:var(--paper)}
@@ -279,7 +279,7 @@ body.mode-terminal .brand b{font-family:var(--fm)}
 .notice{border:2px dashed rgba(242,239,230,.3);padding:14px;margin-top:18px;font-size:13px;color:#c8c3b8;line-height:1.8}
 
 /* ---- advertise ---- */
-.adv{padding:40px 0 70px}
+.adv{padding:40px 0 150px}
 .tiers{display:grid;gap:16px;margin-top:26px}
 .tier{border:2px solid var(--paper);padding:18px;background:#0e0e10}
 .tier.hot{border-color:var(--red);box-shadow:8px 8px 0 rgba(226,35,26,.85)}
